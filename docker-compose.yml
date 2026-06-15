@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+      MYSQL_DATABASE: interview_db
+    ports:
+      - "3306:3306"
+    volumes:
+      # 容器首次启动时会自动按文件名顺序执行这些 .sql 文件，
+      # 完成建表 + 灌入种子数据
+      - ./schema:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pexample"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    image: mcr.microsoft.com/devcontainers/python:3.12
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ..:/workspaces/mysql-interview-prep:cached
+    command: sleep infinity
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: example
+      MYSQL_DATABASE: interview_db
+
+volumes:
+  mysql_data:

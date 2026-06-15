@@ -1,0 +1,2 @@
+pytest==8.3.4
+mysql-connector-python==9.1.0
