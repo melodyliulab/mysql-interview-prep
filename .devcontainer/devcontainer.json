@@ -1,20 +1,18 @@
 {
   "name": "MySQL Interview Prep",
-  "dockerComposeFile": "../docker-compose.yml",
-  "service": "app",
-  "workspaceFolder": "/workspaces/mysql-interview-prep",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
 
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {}
   },
 
-  "postCreateCommand": "pip install --user -r requirements.txt && (sudo apt-get update && sudo apt-get install -y default-mysql-client || true)",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "sudo service mysql start || sudo service mariadb start || true",
 
   "customizations": {
     "vscode": {
       "extensions": [
         "ms-python.python",
-        "ms-mssql.mssql",
         "mtxr.sqltools",
         "mtxr.sqltools-driver-mysql"
       ]

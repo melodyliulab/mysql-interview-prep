@@ -44,11 +44,18 @@ mysql-interview-prep/
 ### 方式一：GitHub Codespaces（推荐，零配置）
 
 1. 在 GitHub 仓库页面点击绿色 **Code** 按钮 → **Codespaces** → **Create codespace on main**
-2. 等待容器构建完成（首次约 1-2 分钟），MySQL 会自动启动并完成建表 + 灌数据
-3. 打开终端，验证连接：
+2. 容器创建后会自动执行 `.devcontainer/setup.sh`：
+   - 安装 MySQL/MariaDB 服务端 + 客户端
+   - 启动数据库服务
+   - 建表 + 灌入种子数据
+   - 安装 Python 依赖
+
+   首次构建约需 1-3 分钟，可以在终端看到安装过程的输出。
+
+3. 构建完成后，验证数据库：
 
    ```bash
-   mysql -h mysql -uroot -pexample interview_db -e "SHOW TABLES;"
+   mysql -uroot -pexample interview_db -e "SHOW TABLES;"
    ```
 
 4. 开始写/改查询，运行测试验证：
@@ -57,12 +64,21 @@ mysql-interview-prep/
    pytest tests/ -v
    ```
 
-### 方式二：本地 + Docker（如果你也想本地试试）
+   （`tests/conftest.py` 默认连接 `127.0.0.1:3306`，无需额外设置环境变量）
+
+> **如果重新打开一个之前创建的 Codespace**，数据库服务可能需要重新启动
+> （`postStartCommand` 会自动尝试启动，一般不需要手动操作）。
+> 如果 `mysql` 命令连不上，手动执行：
+> ```bash
+> sudo service mysql start || sudo service mariadb start
+> ```
+
+### 方式二：本地 + Docker（可选）
 
 ```bash
 docker compose up -d
 pip install -r requirements.txt
-MYSQL_HOST=127.0.0.1 pytest tests/ -v
+pytest tests/ -v
 ```
 
 ---
