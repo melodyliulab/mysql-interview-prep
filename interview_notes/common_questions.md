@@ -5,10 +5,21 @@
 
 ## 1. 基础概念
 
-- [ ] 什么是主键（Primary Key）？和唯一索引（Unique Index）有什么区别？
+<details>
+<summary> - [ ] 什么是主键（Primary Key）？和唯一索引（Unique Index）有什么区别？
+</summary>
+主键是唯一的，不可为空的。唯一索引可以建多个，允许某个是null。
+</details>
 - [ ] 什么是外键（Foreign Key）？外键约束有什么优缺点？
-- [ ] VARCHAR 和 CHAR 的区别？
-- [ ] DECIMAL 和 FLOAT/DOUBLE 在存储金额时该选哪个？为什么？
+<details>
+<summary> - [ ] VARCHAR 和 CHAR 的区别？
+</summary>
+VARCHAR 是可变的，用于存储一些不固定长度的列值,比如name. CHAR 是不可变的，经常用于存储一些固定长度的列值。
+</details>
+<details>
+<summary> - [ ] DECIMAL 和 FLOAT/DOUBLE 在存储金额时该选哪个？为什么？</summary>
+应该选 DECIMAL, 在存储金额时更加精确。FLOAT/DOUBLE 在存小数时会有精度丢失。
+</details>
 
 ## 2. JOIN
 
